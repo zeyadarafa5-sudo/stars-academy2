@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قائمة اللاعبين | STARS ACADEMY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070d0a;
+      --bg-card: #0e1a14;
+      --bg-card-2: #14261d;
+      --accent-green: #16a34a;
+      --accent-green-bright: #22c55e;
+      --accent-gold: #facc15;
+      --accent-gold-dark: #eab308;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-soft: rgba(250, 204, 21, 0.24);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.48);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, rgba(250, 204, 21, 0.12), transparent 42%),
+                  radial-gradient(circle at bottom left, rgba(22, 163, 74, 0.15), transparent 45%),
+                  var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    button, input, select {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .top-header {
+      background: linear-gradient(145deg, var(--bg-card-2), var(--bg-card));
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent-gold);
+      background: #facc15;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.25);
+    }
+
+    .page-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+      line-height: 1.25;
+    }
+
+    .page-subtitle {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      color: #070d0a;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .summary-num {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+    }
+
+    .summary-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .controls-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    input, select {
+      background: var(--bg-dark);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .group-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .group-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+    }
+
+    .group-count {
+      background: rgba(250, 204, 21, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .player-row {
+      background: var(--bg-dark);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .player-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .player-name {
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .tag {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .tag-monthly {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.38);
+    }
+
+    .tag-daily {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+    }
+
+    .empty-msg {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      text-align: center;
+      padding: 14px 8px;
+    }
+
+    .status-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .controls-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at top right, rgba(250, 204, 21, 0.14), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(22, 163, 74, 0.16), transparent 48%),
+                  var(--bg-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-overlay.hidden {
+      display: none;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(155deg, var(--bg-card-2), var(--bg-card));
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .login-logo-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent-gold);
+      background: #facc15;
+      margin: 0 auto 14px;
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.25);
+    }
+
+    .login-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+      line-height: 1.3;
+    }
+
+    .login-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 4px;
+      margin-bottom: 20px;
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: right;
+    }
+
+    .login-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .login-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .login-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    .login-btn {
+      margin-top: 4px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      color: #070d0a;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(250, 204, 21, 0.28);
+    }
+
+  </style>
+</head>
+<body>
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-logo-wrap"><svg viewBox="0 0 240 240" width="84" height="84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار STARS ACADEMY">
+  <circle cx="120" cy="120" r="116" fill="#facc15" stroke="#070d0a" stroke-width="6"/>
+  <circle cx="120" cy="120" r="90" fill="#facc15" stroke="#070d0a" stroke-width="3.5"/>
+  <path id="topArc" d="M 38 120 A 82 82 0 0 1 202 120" fill="none"/>
+  <path id="bottomArc" d="M 204 122 A 84 84 0 0 1 36 122" fill="none"/>
+  <text fill="#070d0a" font-family="Cairo, Arial, sans-serif" font-size="18" font-weight="900" letter-spacing="2">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">STARS ACADEMY</textPath>
+  </text>
+  <text fill="#070d0a" font-family="Cairo, Arial, sans-serif" font-size="18" font-weight="900" letter-spacing="2">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">STARS ACADEMY</textPath>
+  </text>
+  <!-- نجوم الشعار -->
+  <path d="M 92 78 Q 96 96 114 100 Q 96 104 92 122 Q 88 104 70 100 Q 88 96 92 78 Z" fill="#070d0a"/>
+  <path d="M 122 66 Q 124 77 135 79 Q 124 81 122 92 Q 120 81 109 79 Q 120 77 122 66 Z" fill="#070d0a"/>
+  <path d="M 54 114 Q 56 121 63 123 Q 56 125 54 132 Q 52 125 45 123 Q 52 121 54 114 Z" fill="#070d0a"/>
+  <path d="M 74 113 Q 76 121 84 123 Q 76 125 74 133 Q 72 125 64 123 Q 72 121 74 113 Z" fill="#070d0a"/>
+  <path d="M 186 114 Q 188 121 195 123 Q 188 125 186 132 Q 184 125 177 123 Q 184 121 186 114 Z" fill="#070d0a"/>
+  <!-- شكل اللاعب والكرة -->
+  <circle cx="136" cy="96" r="7" fill="#070d0a"/>
+  <path d="M 132 104 L 144 107 L 138 134 L 122 132 Z" fill="#070d0a"/>
+  <path d="M 134 108 L 112 117 L 115 122 L 135 115 Z" fill="#070d0a"/>
+  <path d="M 142 108 L 166 118 L 163 123 L 140 115 Z" fill="#070d0a"/>
+  <path d="M 125 132 L 106 158 L 96 162 L 98 167 L 112 163 L 133 135 Z" fill="#070d0a"/>
+  <path d="M 135 133 L 144 156 L 137 166 L 142 169 L 151 155 L 141 131 Z" fill="#070d0a"/>
+  <circle cx="94" cy="166" r="9" fill="#070d0a"/>
+  <circle cx="94" cy="166" r="6" fill="#facc15"/>
+  <circle cx="94" cy="166" r="2.5" fill="#070d0a"/>
+</svg></div>
+      <h2 class="login-title">تسجيل الدخول</h2>
+      <p class="login-subtitle">اللاعبون المسجلون — اداره الكابتن : علي كامل</p>
+      <form id="loginForm" class="login-form">
+        <div class="login-field">
+          <label for="loginUsername" class="login-label">اسم المستخدم</label>
+          <input
+            type="text"
+            id="loginUsername"
+            name="username"
+            value="STARS"
+            autocomplete="username"
+            required
+            placeholder="أدخل اسم المستخدم"
+          />
+        </div>
+        <div class="login-field">
+          <label for="loginPassword" class="login-label">كلمة السر</label>
+          <input
+            type="password"
+            id="loginPassword"
+            name="password"
+            autocomplete="current-password"
+            required
+            placeholder="أدخل كلمة السر"
+          />
+        </div>
+        <div id="loginError" class="login-error">اسم المستخدم أو كلمة السر غير صحيحة</div>
+        <button type="submit" class="login-btn">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="container" id="mainAppContent" style="display: none;">
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="logo-wrap"><svg viewBox="0 0 240 240" width="84" height="84" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار STARS ACADEMY">
+  <circle cx="120" cy="120" r="116" fill="#facc15" stroke="#070d0a" stroke-width="6"/>
+  <circle cx="120" cy="120" r="90" fill="#facc15" stroke="#070d0a" stroke-width="3.5"/>
+  <path id="topArc" d="M 38 120 A 82 82 0 0 1 202 120" fill="none"/>
+  <path id="bottomArc" d="M 204 122 A 84 84 0 0 1 36 122" fill="none"/>
+  <text fill="#070d0a" font-family="Cairo, Arial, sans-serif" font-size="18" font-weight="900" letter-spacing="2">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">STARS ACADEMY</textPath>
+  </text>
+  <text fill="#070d0a" font-family="Cairo, Arial, sans-serif" font-size="18" font-weight="900" letter-spacing="2">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">STARS ACADEMY</textPath>
+  </text>
+  <!-- نجوم الشعار -->
+  <path d="M 92 78 Q 96 96 114 100 Q 96 104 92 122 Q 88 104 70 100 Q 88 96 92 78 Z" fill="#070d0a"/>
+  <path d="M 122 66 Q 124 77 135 79 Q 124 81 122 92 Q 120 81 109 79 Q 120 77 122 66 Z" fill="#070d0a"/>
+  <path d="M 54 114 Q 56 121 63 123 Q 56 125 54 132 Q 52 125 45 123 Q 52 121 54 114 Z" fill="#070d0a"/>
+  <path d="M 74 113 Q 76 121 84 123 Q 76 125 74 133 Q 72 125 64 123 Q 72 121 74 113 Z" fill="#070d0a"/>
+  <path d="M 186 114 Q 188 121 195 123 Q 188 125 186 132 Q 184 125 177 123 Q 184 121 186 114 Z" fill="#070d0a"/>
+  <!-- شكل اللاعب والكرة -->
+  <circle cx="136" cy="96" r="7" fill="#070d0a"/>
+  <path d="M 132 104 L 144 107 L 138 134 L 122 132 Z" fill="#070d0a"/>
+  <path d="M 134 108 L 112 117 L 115 122 L 135 115 Z" fill="#070d0a"/>
+  <path d="M 142 108 L 166 118 L 163 123 L 140 115 Z" fill="#070d0a"/>
+  <path d="M 125 132 L 106 158 L 96 162 L 98 167 L 112 163 L 133 135 Z" fill="#070d0a"/>
+  <path d="M 135 133 L 144 156 L 137 166 L 142 169 L 151 155 L 141 131 Z" fill="#070d0a"/>
+  <circle cx="94" cy="166" r="9" fill="#070d0a"/>
+  <circle cx="94" cy="166" r="6" fill="#facc15"/>
+  <circle cx="94" cy="166" r="2.5" fill="#070d0a"/>
+</svg></div>
+        <div>
+          <h1 class="page-title">اللاعبون المسجلون</h1>
+          <p class="page-subtitle">اداره الكابتن : علي كامل</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="refreshBtn" class="btn-outline">تحديث البيانات</button>
+        <button type="button" id="logoutBtn" class="btn-outline">تسجيل خروج</button>
+      </div>
+    </header>
+
+    <div id="statusNote" class="status-note">جاري تحميل بيانات اللاعبين...</div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-num" id="sumTotal">0</div>
+        <div class="summary-label">إجمالي اللاعبين</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-num" id="sumMonthly">0</div>
+        <div class="summary-label">شهري</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-num" id="sumDaily">0</div>
+        <div class="summary-label">يومي</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-num" id="sumBaraem">0</div>
+        <div class="summary-label">البراعم</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-num" id="sumAshbal">0</div>
+        <div class="summary-label">الأشبال</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-num" id="sumNasheen">0</div>
+        <div class="summary-label">الناشئين</div>
+      </div>
+    </div>
+
+    <div class="controls-card">
+      <input type="text" id="searchInput" placeholder="ابحث باسم اللاعب..." />
+      <select id="stageFilter">
+        <option value="ALL">كل المراحل</option>
+        <option value="البراعم">البراعم</option>
+        <option value="الأشبال">الأشبال</option>
+        <option value="الناشئين">الناشئين</option>
+      </select>
+      <select id="paymentFilter">
+        <option value="ALL">كل أنظمة الدفع</option>
+        <option value="شهري">شهري</option>
+        <option value="يومي">يومي</option>
+      </select>
+    </div>
+
+    <div id="sectionsGrid" class="sections-grid"></div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyo4s4K9JI-GtB1IynLEZsx2rZuRQ5CbCeWWsQXDjQ2UVsTy64fLBrwHlwgALSUUoP4Uw/exec";
+    const LOCAL_BACKUP_KEY = "stars_academy_players_backup_v1";
+    const STAGES = ["البراعم", "الأشبال", "الناشئين"];
+    const PAYMENTS = ["شهري", "يومي"];
+
+    let allPlayers = [];
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadLocalPlayers() {
+      try {
+        const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function cleanName(val) {
+      return String(val || "").trim().replace(/\s+/g, " ");
+    }
+
+    function playerDedupKey(item) {
+      return `${cleanName(item.name).toLowerCase()}|${cleanName(item.stage)}|${cleanName(item.paymentSystem)}`;
+    }
+
+    function normalizePlayer(p) {
+      return {
+        name: cleanName(p.name || p.playerName || ""),
+        stage: cleanName(p.stage || p.stageSelect || p.ageGroup || ""),
+        paymentSystem: cleanName(p.paymentSystem || p.paymentType || ""),
+        createdAt: String(p.createdAt || "")
+      };
+    }
+
+    function mergePlayers(cloudList, localList, preferCloudOnly = false) {
+      const seen = new Set();
+      const merged = [];
+
+      const addUnique = (raw) => {
+        const item = normalizePlayer(raw);
+        if (!item.name) return;
+        const key = playerDedupKey(item);
+        if (!seen.has(key)) {
+          seen.add(key);
+          merged.push(item);
+        }
+      };
+
+      (Array.isArray(cloudList) ? cloudList : []).forEach(addUnique);
+
+      if (!preferCloudOnly) {
+        (Array.isArray(localList) ? localList : []).forEach(addUnique);
+      }
+
+      return merged;
+    }
+
+    async function fetchPlayers() {
+      const noteEl = document.getElementById("statusNote");
+      const localList = loadLocalPlayers();
+      allPlayers = mergePlayers([], localList);
+      render();
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL + "?t=" + Date.now());
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.players)) {
+          // عند نجاح الجلب من الشيت نعتمد بيانات الشيت ونزامن النسخة المحلية لتجنب التكرار
+          const cloudUnique = mergePlayers(data.players, [], true);
+          localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(cloudUnique));
+          allPlayers = cloudUnique;
+          noteEl.textContent = "تمت المزامنة مع Google Sheets بنجاح.";
+        } else {
+          noteEl.textContent = "عرض البيانات المتاحة حالياً.";
+        }
+      } catch (_) {
+        noteEl.textContent = "تعذر الجلب المباشر من السحابة، يتم عرض البيانات المحلية المتاحة.";
+      }
+
+      render();
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const stageSel = document.getElementById("stageFilter").value;
+      const paySel = document.getElementById("paymentFilter").value;
+
+      document.getElementById("sumTotal").textContent = allPlayers.length;
+      document.getElementById("sumMonthly").textContent = allPlayers.filter((p) => p.paymentSystem === "شهري").length;
+      document.getElementById("sumDaily").textContent = allPlayers.filter((p) => p.paymentSystem === "يومي").length;
+      document.getElementById("sumBaraem").textContent = allPlayers.filter((p) => p.stage === "البراعم").length;
+      document.getElementById("sumAshbal").textContent = allPlayers.filter((p) => p.stage === "الأشبال").length;
+      document.getElementById("sumNasheen").textContent = allPlayers.filter((p) => p.stage === "الناشئين").length;
+
+      const filtered = allPlayers.filter((p) => {
+        const matchName = !q || p.name.toLowerCase().includes(q);
+        const matchStage = stageSel === "ALL" || p.stage === stageSel;
+        const matchPay = paySel === "ALL" || p.paymentSystem === paySel;
+        return matchName && matchStage && matchPay;
+      });
+
+      const targetStages = stageSel === "ALL" ? STAGES : [stageSel];
+      const targetPayments = paySel === "ALL" ? PAYMENTS : [paySel];
+
+      const sections = [];
+      targetStages.forEach((st) => {
+        targetPayments.forEach((pay) => {
+          const list = filtered.filter((p) => p.stage === st && p.paymentSystem === pay);
+          const tagClass = pay === "شهري" ? "tag-monthly" : "tag-daily";
+          const rowsHtml = list.length
+            ? list.map((pl) => `
+                <div class="player-row">
+                  <span class="player-name">${escapeHtml(pl.name)}</span>
+                  <span class="tag ${tagClass}">${escapeHtml(pl.paymentSystem || "-")}</span>
+                </div>
+              `).join("")
+            : '<div class="empty-msg">لا يوجد لاعبون في هذا القسم</div>';
+
+          sections.push(`
+            <div class="group-card">
+              <div class="group-header">
+                <span class="group-title">${escapeHtml(st)} — ${escapeHtml(pay)}</span>
+                <span class="group-count">${list.length}</span>
+              </div>
+              <div>${rowsHtml}</div>
+            </div>
+          `);
+        });
+      });
+
+      document.getElementById("sectionsGrid").innerHTML = sections.join("");
+    }
+
+    ["searchInput", "stageFilter", "paymentFilter"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", fetchPlayers);
+
+
+    const AUTH_USER = "STARS";
+    const AUTH_PASS = "stars12345";
+    const AUTH_SESSION_KEY = "stars_academy_overview_auth_v1";
+
+    function isAuthenticated() {
+      try {
+        return sessionStorage.getItem(AUTH_SESSION_KEY) === "1";
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function setAuthenticated(val) {
+      try {
+        if (val) {
+          sessionStorage.setItem(AUTH_SESSION_KEY, "1");
+        } else {
+          sessionStorage.removeItem(AUTH_SESSION_KEY);
+        }
+      } catch (_) {}
+    }
+
+    function applyAuthState() {
+      const overlay = document.getElementById("loginOverlay");
+      const mainApp = document.getElementById("mainAppContent");
+      const authed = isAuthenticated();
+
+      if (authed) {
+        overlay.classList.add("hidden");
+        mainApp.style.display = "block";
+        fetchPlayers();
+      } else {
+        overlay.classList.remove("hidden");
+        mainApp.style.display = "none";
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("loginUsername").value.trim();
+      const p = document.getElementById("loginPassword").value;
+      const errEl = document.getElementById("loginError");
+
+      if (u === AUTH_USER && p === AUTH_PASS) {
+        errEl.classList.remove("show");
+        setAuthenticated(true);
+        document.getElementById("loginPassword").value = "";
+        applyAuthState();
+      } else {
+        errEl.classList.add("show");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      setAuthenticated(false);
+      document.getElementById("loginUsername").value = "STARS";
+      document.getElementById("loginPassword").value = "";
+      document.getElementById("loginError").classList.remove("show");
+      applyAuthState();
+    });
+
+    applyAuthState();
+  </script>
+</body>
+</html>
