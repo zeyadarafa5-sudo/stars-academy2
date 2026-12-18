@@ -402,27 +402,43 @@
       }
     }
 
+    function cleanName(val) {
+      return String(val || "").trim().replace(/\s+/g, " ");
+    }
+
+    function playerDedupKey(item) {
+      return `${cleanName(item.name).toLowerCase()}|${cleanName(item.stage)}|${cleanName(item.paymentSystem)}`;
+    }
+
     function normalizePlayer(p) {
       return {
-        name: String(p.name || p.playerName || "").trim(),
-        stage: String(p.stage || p.stageSelect || p.ageGroup || "").trim(),
-        paymentSystem: String(p.paymentSystem || p.paymentType || "").trim(),
+        name: cleanName(p.name || p.playerName || ""),
+        stage: cleanName(p.stage || p.stageSelect || p.ageGroup || ""),
+        paymentSystem: cleanName(p.paymentSystem || p.paymentType || ""),
         createdAt: String(p.createdAt || "")
       };
     }
 
-    function mergePlayers(cloudList, localList) {
+    function mergePlayers(cloudList, localList, preferCloudOnly = false) {
       const seen = new Set();
       const merged = [];
-      [...cloudList, ...localList].forEach((raw) => {
+
+      const addUnique = (raw) => {
         const item = normalizePlayer(raw);
         if (!item.name) return;
-        const key = `${item.name.toLowerCase()}|${item.stage}|${item.paymentSystem}|${item.createdAt}`;
+        const key = playerDedupKey(item);
         if (!seen.has(key)) {
           seen.add(key);
           merged.push(item);
         }
-      });
+      };
+
+      (Array.isArray(cloudList) ? cloudList : []).forEach(addUnique);
+
+      if (!preferCloudOnly) {
+        (Array.isArray(localList) ? localList : []).forEach(addUnique);
+      }
+
       return merged;
     }
 
@@ -436,7 +452,10 @@
         const res = await fetch(APPS_SCRIPT_URL + "?t=" + Date.now());
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.players)) {
-          allPlayers = mergePlayers(data.players, localList);
+          // عند نجاح الجلب من الشيت نعتمد بيانات الشيت ونزامن النسخة المحلية لتجنب التكرار
+          const cloudUnique = mergePlayers(data.players, [], true);
+          localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(cloudUnique));
+          allPlayers = cloudUnique;
           noteEl.textContent = "تمت المزامنة مع Google Sheets بنجاح.";
         } else {
           noteEl.textContent = "عرض البيانات المتاحة حالياً.";
