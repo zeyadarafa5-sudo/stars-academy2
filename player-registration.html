@@ -347,13 +347,22 @@
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyo4s4K9JI-GtB1IynLEZsx2rZuRQ5CbCeWWsQXDjQ2UVsTy64fLBrwHlwgALSUUoP4Uw/exec";
     const LOCAL_BACKUP_KEY = "stars_academy_players_backup_v1";
 
+    function normalizeKey(p) {
+      const n = String(p.name || p.playerName || "").trim().replace(/\s+/g, " ").toLowerCase();
+      const s = String(p.stage || "").trim();
+      const pay = String(p.paymentSystem || "").trim();
+      return `${n}|${s}|${pay}`;
+    }
+
     function saveLocalBackup(player) {
       try {
         const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
         const list = raw ? JSON.parse(raw) : [];
         const safeList = Array.isArray(list) ? list : [];
-        safeList.unshift(player);
-        localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(safeList));
+        const newKey = normalizeKey(player);
+        const filtered = safeList.filter((item) => normalizeKey(item) !== newKey);
+        filtered.unshift(player);
+        localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(filtered));
       } catch (_) {}
     }
 
